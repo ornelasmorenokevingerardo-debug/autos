@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tienda de Autos</title>
+  <link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+<header>
+        <h1>Mundo de Autos</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="modelos.html">Modelos</a></li>
+                <li><a href="historia.html">Historia</a></li>
+                <li><a href="ventas.html" class="active">ventas</a></li>
+                <li><a href="ventas2.html">ventas2</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+
+            </ul>
+        </nav>
+    </header>
+
+<header>
+  <h1>Venta de Autos</h1>
+  <p>Los mejores autos a los mejores precios</p>
+</header>
+
+<div class="container">
+  <div class="car-list">
+    
+    <div class="car-card">
+        <img src="deportivo rojo.jpeg" alt="deportivo">
+      <div class="car-info">
+        <h3>Auto Deportivo Rojo</h3>
+        <p>Potente motor V8, diseño aerodinámico y tecnología avanzada para una conducción emocionante.</p>
+        <div class="car-price">$25,000 USD</div>
+      </div>
+    </div>
+
+    <div class="car-card">
+        <img src="familiar.jpeg" alt="familiar">
+      <div class="car-info">
+        <h3>Sedán Familiar Azul</h3>
+        <p>Espacioso y cómodo, ideal para familias. Seguridad y eficiencia en cada viaje.</p>
+        <div class="car-price">$18,000 USD</div>
+      </div>
+    </div>
+
+    <div class="car-card">
+        <img src="todo.jpeg" alt="terreno">
+        <div class="car-info">
+        <h3>SUV Todo Terreno</h3>
+        <p>Perfecto para aventuras. Tracción en las cuatro ruedas y gran capacidad de carga.</p>
+        <div class="car-price">$30,500 USD</div>
+      </div>
+    </div>
+
+    <div class="car-card">
+        <img src="compacto.jpeg" alt="compacto">
+      <div class="car-info">
+        <h3>Auto Compacto Verde</h3>
+        <p>Pequeño y eficiente, ideal para la ciudad. Bajo consumo y fácil de estacionar.</p>
+        <div class="car-price">$12,000 USD</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <p>© 2024 Venta de Autos. Todos los derechos reservados.</p>
+</footer>
+
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Venta de Autos</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background-color: white;
+      color: black;
+    }
+    header {
+      background-color: black;
+      color: white;
+      padding: 20px 0;
+      text-align: center;
+    }
+    header h1 {
+      margin: 0;
+    }
+    .container {
+      width: 90%;
+      max-width: 1200px;
+      margin: 20px auto;
+    }
+    .car-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+    .car-card {
+      background-color: white;
+      border: 1px solid black;
+      border-radius: 6px;
+      width: 280px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .car-card img {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-bottom: 1px solid black;
+    }
+    .car-info {
+      padding: 15px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .car-info h3 {
+      margin: 0 0 10px 0;
+      color: orange;
+    }
+    .car-info p {
+      flex-grow: 1;
+      margin: 0 0 15px 0;
+    }
+    .car-price {
+      font-weight: bold;
+      font-size: 1.1em;
+      color: black;
+    }
+    footer {
+      text-align: center;
+      padding: 15px 0;
+      background-color: black;
+      color: white;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Venta de Autos</h1>
+  <p>Encuentra el auto ideal para ti</p>
+</header>
+
+<div class="container">
+  <div class="car-list">
+
+    <div class="car-card">
+      <img src="https://cdn.pixabay.com/photo/2016/01/19/17/51/car-1149998_960_720.jpg" alt="Auto Deportivo Rojo" />
+      <div class="car-info">
+        <h3>Auto Deportivo Rojo</h3>
+        <p>Motor V8 potente y diseño aerodinámico.</p>
+        <div class="car-price">$25,000 USD</div>
+      </div>
+    </div>
+
+    <div class="car-card">
+      <img src="https://cdn.pixabay.com/photo/2018/02/24/19/29/car-3177299_960_720.jpg" alt="Sedán Azul" />
+      <div class="car-info">
+        <h3>Sedán Familiar Azul</h3>
+        <p>Espacioso y seguro para la familia.</p>
+        <div class="car-price">$18,000 USD</div>
+      </div>
+    </div>
+
+    <div class="car-card">
+      <img src="https://cdn.pixabay.com/photo/2020/06/01/19/46/jeep-5245102_960_720.jpg" alt="SUV Todo Terreno" />
+      <div class="car-info">
+        <h3>SUV Todo Terreno</h3>
+        <p>Tracción 4x4 para aventuras extremas.</p>
+        <div class="car-price">$30,500 USD</div>
+      </div>
+    </div>
+
+    <div class="car-card">
+      <img src="https://cdn.pixabay.com/photo/2015/02/05/08/37/car-624719_960_720.jpg" alt="Auto Compacto Verde" />
+      <div class="car-info">
+        <h3>Auto Compacto Verde</h3>
+        <p>Ideal para ciudad, bajo consumo.</p>
+        <div class="car-price">$12,000 USD</div>
+      </div>
+    </div>
+
+    <!-- 16 autos más -->
+
+    <div class="car-card">
+      <img src="https://cdn.pixabay.com/photo/2017/01/20/00/30/car-1990356_960_720.jpg" alt="Auto Negro" />
+      <div class="car-info">
+        <h3>Auto Negro Elegante</h3>
+        <p>Diseño sofisticado y motor eficiente.</p>
+        <div class="car-price">$22,000 USD</div>
+      </div>
+    </div>
+
+    <div class="car-card">
+      <img src="https://cdn.pixabay.com/photo/2019/10/23/09/18/car-4578508_960_720.jpg" alt="Coupé Rojo" />
+      <div class="car-info">
+        <h3>Coupé Rojo</h3>
+        <p>Estilo deportivo y tecnología avanzada.</p>
+        <div class="car-price">$28,000 USD</div>
+      </div>
+    </div>
+
+    <div class="car-card">
+      <img src="https://cdn.pixabay.com/photo/2021/11/07/11/41/car-6777918_960_720.jpg" alt="Convertible Blanco" />
+      <div class="car-info">
+        <h3>Convertible Blanco</h3>
+        <p>Perfecto para paseos al aire libre.</p>
+        <div class="car-price">$35,000 USD</div>
+      </div>
+    </div>
+
+    <div class="car-card">
+      <img src="https://cdn.pixabay.com/photo/2016/04/01/09/01/auto-1299014_960_720.jpg" alt="Camioneta Gris" />
+      <div class="car-info">
+        <h3>Camioneta Gris</h3>
+        <p>Gran capacidad y resistencia.</p>
+        <div class="car-price">$27,500 USD</div>
+      </div>
+    </div>
+
+    <div class="car-card">
+      <img src="https://cdn.pixabay.com/photo/2017/08/06/03/33/car-2586975_960_720.jpg" alt="Hatchback Azul" />
+      <div class="car-info">
+        <h3>Hatchback Azul</h3>
+        <p>Compacto y eficiente para ciudad.</p>
+        <div class="car-price">$15,000 USD</div>
+      </div>
+    </div>
+
+    <div class="car-card">
+      <img src="https://cdn.pixabay.com/photo/2015/01/19/13/51/car-604019_960_720.jpg" alt="Sedán Plata" />
+      <div class="car-info">
+        <h3>Sedán Plata</h3>
+        <p>Confort y estilo para todos los días.</p>
+        <div class="car-price">$19,500 USD</div>
+      </div>
+    </div>
+
+    <div class="car-card">
+      <img src="https://cdn.pixabay.com/photo/2019/11/15/21/29/car-4624979_960_720.jpg" alt="Auto Deportivo Azul" />
+      <div class="car-info">
+        <h3>Auto Deportivo Azul</h3>
+        <p>Velocidad y diseño espectacular.</p>
+        <div class="car-price">$32,000 USD</div>
+      </div>
+    </div>
+
+    <div class="car-card">
+      <img src="https://cdn.pixabay.com/photo/2017/07/24/19/04/car-2531460_960_720.jpg" alt="Camioneta Blanca" />
+      <div class="car-info">
+        <h3>Camioneta Blanca</h3>
+        <p>Versátil y potente para todo terreno.</p>
+        <div class="car-price">$29,000 USD</div>
+      </div>
+    </div>
+
+    <div class="car-card">
+      <img src="https://cdn.pixabay.com/photo/2014/09/07/21/49/car-438615_960_720.jpg" alt="Auto Clásico Rojo" />
+      <div class="car-info">
+        <h3>Auto Clásico Rojo</h3>
+        <p>Estilo retro con motor moderno.</p>
+        <div class="car-price">$24,000 USD</div>
+      </div>
+    </div>
+
+    <div class="car-card">
+      <img src="https://cdn.pixabay.com/photo/2019/06/13/23/47/car-4270828_960_720.jpg" alt="SUV Gris" />
+      <div class="car-info">
+        <h3>SUV Gris</h3>
+        <p>Confort y espacio para toda la familia.</p>
+        <div class="car-price">$31,500 USD</div>
+      </div>
+    </div>
+
+    <div class="car-card">
+      <img src="https://cdn.pixabay.com/photo/2016/11/29/03/53/car-1867150_960_720.jpg" alt="Auto Familiar Azul" />
+      <div class="car-info">
+        <h3>Auto Familiar Azul</h3>
+        <p>Seguridad y comodidad para el día a día.</p>
+        <div class="car-price">$20,000 USD</div>
+      </div>
+    </div>
+
+    <div class="car-card">
+      <img src="https://cdn.pixabay.com/photo/2019/05/08/17/06/car-4189901_960_720.jpg" alt="Coupé Negro" />
+      <div class="car-info">
+        <h3>Coupé Negro</h3>
+        <p>Diseño deportivo y rendimiento óptimo.</p>
+        <div class="car-price">$26,000 USD</div>
+      </div>
+    </div>
+
+    <div class="car-card">
+      <img src="https://cdn.pixabay.com/photo/2019/04/16/22/10/car-4135918_960_720.jpg" alt="Convertible Rojo" />
+      <div class="car-info">
+        <h3>Convertible Rojo</h3>
+        <p>Para disfrutar el camino al aire libre.</p>
+        <div class="car-price">$34,000 USD</div>
+      </div>
+    </div>
+
+    <div class="car-card">
+      <img src="https://cdn.pixabay.com/photo/2016/03/26/13/09/car-1284464_960_720.jpg" alt="Auto Compacto Gris" />
+      <div class="car-info">
+        <h3>Auto Compacto Gris</h3>
+        <p>Perfecto para la ciudad y el ahorro.</p>
+        <div class="car-price">$13,500 USD</div>
+      </div>
+    </div>
+
+    <div class="car-card">
+      <img src="https://cdn.pixabay.com/photo/2017/03/27/14/56/car-2179226_960_720.jpg" alt="Sedán Negro" />
+      <div class="car-info">
+        <h3>Sedán Negro</h3>
+        <p>Elegancia y tecnología en cada viaje.</p>
+        <div class="car-price">$21,000 USD</div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>
+  <p>© 2024 Venta de Autos. Todos los derechos reservados.</p>
+</footer>
+
+</body>
+</html>

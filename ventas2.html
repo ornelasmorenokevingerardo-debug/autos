@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Venta de Carros</title>
+  <link rel="stylesheet" href="estilos.css" />
+  <body>
+    <header>
+            <h1>Mundo de Autos</h1>
+            <nav>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="modelos.html">Modelos</a></li>
+                    <li><a href="historia.html">Historia</a></li>
+                    <li><a href="ventas.html">ventas</a></li>
+                    <li><a href="ventas2.html"class="active">ventas2</a></li>
+                    <li><a href="contacto.html">Contacto</a></li>
+    
+                </ul>
+            </nav>
+        </header>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 20px;
+      background-color: #f4f4f4;
+    }
+    h1 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .car-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fill,minmax(180px,1fr));
+      gap: 15px;
+    }
+    .car-card {
+      background: white;
+      border-radius: 8px;
+      padding: 10px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.15);
+      cursor: pointer;
+      transition: transform 0.2s ease;
+    }
+    .car-card:hover {
+      transform: scale(1.05);
+    }
+    .car-color {
+      height: 15px;
+      width: 40px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+    .color-naranja { background: orange; }
+    .color-blanco { background: white; border: 1px solid #ccc; }
+    .color-negro { background: black; }
+    .car-name {
+      font-weight: bold;
+      margin-bottom: 6px;
+      font-size: 1rem;
+      color: #333;
+    }
+    .car-price {
+      color: #007BFF;
+      font-weight: bold;
+    }
+
+    /* Modal (popup) styles */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 10;
+      left: 0; top: 0;
+      width: 100%; height: 100%;
+      background: rgba(0,0,0,0.7);
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    .modal-content {
+      background: white;
+      border-radius: 8px;
+      max-width: 700px;
+      width: 100%;
+      max-height: 80vh;
+      overflow-y: auto;
+      padding: 20px;
+      position: relative;
+    }
+    .close-btn {
+      position: absolute;
+      right: 15px;
+      top: 15px;
+      font-size: 1.5rem;
+      cursor: pointer;
+      color: #888;
+      transition: color 0.3s ease;
+    }
+    .close-btn:hover {
+      color: #000;
+    }
+    .car-images {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+      overflow-x: auto;
+    }
+    .car-images img {
+      height: 120px;
+      border-radius: 6px;
+      object-fit: cover;
+      cursor: pointer;
+      border: 2px solid transparent;
+      transition: border-color 0.3s ease;
+    }
+    .car-images img:hover {
+      border-color: #007BFF;
+    }
+    .main-image {
+      width: 100%;
+      max-height: 350px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin-bottom: 15px;
+    }
+    .car-details p {
+      margin: 8px 0;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Venta de Carros</h1>
+
+  <div class="car-list" id="carList">
+    <!-- Los carros se insertan aquí con JS -->
+  </div>
+
+  <!-- Modal para mostrar detalles -->
+  <div class="modal" id="carModal">
+    <div class="modal-content">
+      <span class="close-btn" id="modalClose">&times;</span>
+      <h2 id="modalCarName"></h2>
+      <img src="" alt="Imagen principal carro" class="main-image" id="modalMainImage"/>
+      <div class="car-images" id="modalImages"></div>
+      <div class="car-details" id="modalDetails"></div>
+    </div>
+  </div>
+
+<script>
+  // Datos de los carros
+  const cars = [
+    { id:1, name:"Ferrari 250 GTO", color:"", price:"$70,000,000", description:"Un carro naranja económico y confiable.", images:["https://via.placeholder.com/600x350/FFA500/ffffff?text=Carro+Naranja+1-1","https://via.placeholder.com/600x350/FF7F50/ffffff?text=Carro+Naranja+1-2","https://via.placeholder.com/600x350/FF8C00/ffffff?text=Carro+Naranja+1-3"] },
+    { id:2, name:"Porsche 959", color:"", price:"$2,000,000", description:"Carro blanco elegante y eficiente.", images:["https://via.placeholder.com/600x350/FFFFFF/000000?text=Carro+Blanco+1-1","https://via.placeholder.com/600x350/F0F0F0/000000?text=Carro+Blanco+1-2","https://via.placeholder.com/600x350/E0E0E0/000000?text=Carro+Blanco+1-3"] },
+    { id:3, name:"Lamborghini Miura", color:"", price:"$3,000,000", description:"Carro negro con estilo y potencia.", images:["https://via.placeholder.com/600x350/000000/ffffff?text=Carro+Negro+1-1","https://via.placeholder.com/600x350/222222/ffffff?text=Carro+Negro+1-2","https://via.placeholder.com/600x350/444444/ffffff?text=Carro+Negro+1-3"] },
+    { id:4, name:"Ferrari F40", color:"", price:"$11.005.000 ", description:"Carro compacto naranja para ciudad.", images:["https://via.placeholder.com/600x350/FFA500/ffffff?text=Carro+Naranja+2-1","https://via.placeholder.com/600x350/FF7F50/ffffff?text=Carro+Naranja+2-2","https://via.placeholder.com/600x350/FF8C00/ffffff?text=Carro+Naranja+2-3"] },
+    { id:5, name:"Ford Mustang", color:"", price:"$59,270", description:"Carro blanco, perfecto para familia.", images:["https://via.placeholder.com/600x350/FFFFFF/000000?text=Carro+Blanco+2-1","https://via.placeholder.com/600x350/F0F0F0/000000?text=Carro+Blanco+2-2","https://via.placeholder.com/600x350/E0E0E0/000000?text=Carro+Blanco+2-3"] },
+    { id:6, name:"Chevrolet Corvette", color:"", price:"$117,100", description:"Carro negro deportivo y rápido.", images:["https://via.placeholder.com/600x350/000000/ffffff?text=Carro+Negro+2-1","https://via.placeholder.com/600x350/222222/ffffff?text=Carro+Negro+2-2","https://via.placeholder.com/600x350/444444/ffffff?text=Carro+Negro+2-3"] },
+    { id:7, name:"Jaguar E-Type", color:"", price:"$190,000 ", description:"Carro naranja con buen rendimiento.", images:["https://via.placeholder.com/600x350/FFA500/ffffff?text=Carro+Naranja+3-1","https://via.placeholder.com/600x350/FF7F50/ffffff?text=Carro+Naranja+3-2","https://via.placeholder.com/600x350/FF8C00/ffffff?text=Carro+Naranja+3-3"] },
+    { id:8, name:"Lamborghini Aventador Coupé", color:"", price:"9,134,442.50 ", description:"Carro blanco con tecnología avanzada.", images:["https://via.placeholder.com/600x350/FFFFFF/000000?text=Carro+Blanco+3-1","https://via.placeholder.com/600x350/F0F0F0/000000?text=Carro+Blanco+3-2","https://via.placeholder.com/600x350/E0E0E0/000000?text=Carro+Blanco+3-3"] },
+    { id:9, name:"Bugatti Veyron", color:"", price:"$22,842,694.75", description:"Carro negro con interior lujoso.", images:["https://via.placeholder.com/600x350/000000/ffffff?text=Carro+Negro+3-1","https://via.placeholder.com/600x350/222222/ffffff?text=Carro+Negro+3-2","https://via.placeholder.com/600x350/444444/ffffff?text=Carro+Negro+3-3"] },
+    { id:10, name:"Audi R8", color:"", price:"$13,500", description:"Carro naranja para aventuras urbanas.", images:["https://via.placeholder.com/600x350/FFA500/ffffff?text=Carro+Naranja+4-1","https://via.placeholder.com/600x350/FF7F50/ffffff?text=Carro+Naranja+4-2","https://via.placeholder.com/600x350/FF8C00/ffffff?text=Carro+Naranja+4-3"] },
+    { id:11, name:"Ford Mustang GT", color:"", price:"$18,200", description:"Carro blanco cómodo y espacioso.", images:["https://via.placeholder.com/600x350/FFFFFF/000000?text=Carro+Blanco+4-1","https://via.placeholder.com/600x350/F0F0F0/000000?text=Carro+Blanco+4-2","https://via.placeholder.com/600x350/E0E0E0/000000?text=Carro+Blanco+4-3"] },
+    { id:12, name:"Ferrari 612 Scaglietti", color:"", price:"$23,000", description:"Carro negro con gran potencia.", images:["https://via.placeholder.com/600x350/000000/ffffff?text=Carro+Negro+4-1","https://via.placeholder.com/600x350/222222/ffffff?text=Carro+Negro+4-2","https://via.placeholder.com/600x350/444444/ffffff?text=Carro+Negro+4-3"] },
+    { id:13, name:"Bugatti Chiron Super Sport 300+", color:"", price:"$14,800", description:"Carro naranja económico y moderno.", images:["https://via.placeholder.com/600x350/FFA500/ffffff?text=Carro+Naranja+5-1","https://via.placeholder.com/600x350/FF7F50/ffffff?text=Carro+Naranja+5-2","https://via.placeholder.com/600x350/FF8C00/ffffff?text=Carro+Naranja+5-3"] },
+    { id:14, name:"Rimac Nevera", color:"", price:"$19,500", description:"Carro blanco con diseño elegante.", images:["https://via.placeholder.com/600x350/FFFFFF/000000?text=Carro+Blanco+5-1","https://via.placeholder.com/600x350/F0F0F0/000000?text=Carro+Blanco+5-2","https://via.placeholder.com/600x350/E0E0E0/000000?text=Carro+Blanco+5-3"] },
+    { id:15, name:"Dodge Challenger SRT Demon 170", color:"", price:"$24,000", description:"Carro negro con tecnología de punta.", images:["https://via.placeholder.com/600x350/000000/ffffff?text=Carro+Negro+5-1","https://via.placeholder.com/600x350/222222/ffffff?text=Carro+Negro+5-2","https://via.placeholder.com/600x350/444444/ffffff?text=Carro+Negro+5-3"] },
+    { id:16, name:"Aston Martin Valhalla", color:"", price:"$15,300", description:"Carro naranja con excelente manejo.", images:["https://via.placeholder.com/600x350/FFA500/ffffff?text=Carro+Naranja+6-1","https://via.placeholder.com/600x350/FF7F50/ffffff?text=Carro+Naranja+6-2","https://via.placeholder.com/600x350/FF8C00/ffffff?text=Carro+Naranja+6-3"] },
+    { id:17, name:"SSC Tuatara", color:"", price:"$20,000", description:"Carro blanco ideal para viajes largos.", images:["https://via.placeholder.com/600x350/FFFFFF/000000?text=Carro+Blanco+6-1","https://via.placeholder.com/600x350/F0F0F0/000000?text=Carro+Blanco+6-2","https://via.placeholder.com/600x350/E0E0E0/000000?text=Carro+Blanco+6-3"] },
+    { id:18, name:"Lamborghini Veneno", color:"", price:"$25,000", description:"Carro negro con diseño agresivo.", images:["https://via.placeholder.com/600x350/000000/ffffff?text=Carro+Negro+6-1","https://via.placeholder.com/600x350/222222/ffffff?text=Carro+Negro+6-2","https://via.placeholder.com/600x350/444444/ffffff?text=Carro+Negro+6-3"] },
+    { id:19, name:"Lykan HyperSport", color:"", price:"$16,000", description:"Carro naranja con excelente economía.", images:["https://via.placeholder.com/600x350/FFA500/ffffff?text=Carro+Naranja+7-1","https://via.placeholder.com/600x350/FF7F50/ffffff?text=Carro+Naranja+7-2","https://via.placeholder.com/600x350/FF8C00/ffffff?text=Carro+Naranja+7-3"] },
+    { id:20, name:"Aston Martin DB4 GT Zagato", color:"verde", price:"$21,000", description:"Carro blanco con amplio espacio interior.", images:["https://via.placeholder.com/600x350/FFFFFF/000000?text=Carro+Blanco+7-1","https://via.placeholder.com/600x350/F0F0F0/000000?text=Carro+Blanco+7-2","https://via.placeholder.com/600x350/E0E0E0/000000?text=Carro+Blanco+7-3"] },
+  ];
+
+  const carListEl = document.getElementById('carList');
+  const carModal = document.getElementById('carModal');
+  const modalCloseBtn = document.getElementById('modalClose');
+  const modalCarName = document.getElementById('modalCarName');
+  const modalMainImage = document.getElementById('modalMainImage');
+  const modalImages = document.getElementById('modalImages');
+  const modalDetails = document.getElementById('modalDetails');
+
+  // Función para crear el listado de carros
+  function loadCarList() {
+    cars.forEach(car => {
+      const card = document.createElement('div');
+      card.className = 'car-card';
+      card.dataset.id = car.id;
+
+      const colorDiv = document.createElement('div');
+      colorDiv.className = 'car-color color-' + car.color;
+
+      const nameDiv = document.createElement('div');
+      nameDiv.className = 'car-name';
+      nameDiv.textContent = car.name;
+
+      const priceDiv = document.createElement('div');
+      priceDiv.className = 'car-price';
+      priceDiv.textContent = car.price;
+
+      card.appendChild(colorDiv);
+      card.appendChild(nameDiv);
+      card.appendChild(priceDiv);
+
+      card.addEventListener('click', () => showCarDetails(car.id));
+
+      carListEl.appendChild(card);
+    });
+  }
+
+  // Mostrar detalles del carro en modal
+  function showCarDetails(carId) {
+    const car = cars.find(c => c.id === carId);
+    if (!car) return;
+
+    modalCarName.textContent = car.name;
+    modalMainImage.src = car.images[0];
+    modalMainImage.alt = car.name;
+
+    // Limpiar y cargar miniaturas
+    modalImages.innerHTML = '';
+    car.images.forEach((imgSrc, index) => {
+      const img = document.createElement('img');
+      img.src = imgSrc;
+      img.alt = car.name + " imagen " + (index+1);
+      img.addEventListener('click', () => {
+        modalMainImage.src = imgSrc;
+      });
+      modalImages.appendChild(img);
+    });
+
+    // Descripción y detalles
+    modalDetails.innerHTML = `<p>${car.description}</p><p><strong>Precio:</strong> ${car.price}</p>`;
+
+    carModal.style.display = 'flex';
+  }
+
+  // Cerrar modal
+  modalCloseBtn.addEventListener('click', () => {
+    carModal.style.display = 'none';
+  });
+
+  // Cerrar modal al hacer click fuera del contenido
+  window.addEventListener('click', (e) => {
+    if (e.target === carModal) {
+      carModal.style.display = 'none';
+    }
+  });
+
+  // Cargar lista al inicio
+  loadCarList();
+</script>
+
+</body>
+</html>

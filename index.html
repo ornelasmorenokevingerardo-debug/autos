@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Página de Autos - Inicio</title>
+    <link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+    <header>
+        <h1>Mundo de Autos</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html" class="active">Inicio</a></li>
+                <li><a href="modelos.html">Modelos</a></li>
+                <li><a href="historia.html">Historia</a></li>
+                <li><a href="ventas.html">ventas</a></li>
+                <li><a href="ventas2.html">ventas2</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                
+            </ul>
+        </nav>
+    </header>
+</section>
+
+    <main>
+        <section>
+            <h2>Bienvenido a Mundo de Autos</h2>
+            <p>En esta página encontrarás información detallada sobre los mejores autos, sus modelos, historia y más.</p>
+        </section>
+
+        <section>
+            <h3>Últimas novedades</h3>
+            <p>Las últimas novedades incluyen la llegada del Jeep Cherokee y el Alfa Romeo Junior a México en 2026</p>
+            <p>el lanzamiento del nuevo Nissan KAIT en Brasil con planes de llegar a México, la presentación del Geely EX5 EM-i (híbrido enchufable) en el país</p>
+            <p>y el anuncio del Ford Super Duty F-250 2026 con mejoras.</p>
+            <p>Además, se están considerando otras marcas chinas como Zeekr y Hongqi para entrar al mercado mexicano. </p>
+            <img src="novedades.jpeg" alt="novedades" width="300" height="150">
+            <article>
+                <h4>Nuevo Tesla Model S Plaid</h4>
+                <p>El Tesla Model S Plaid es uno de los autos eléctricos más rápidos y avanzados del mercado actual.</p>
+                <p>con \(1020\) caballos de potencia, una aceleración de \(0-100\) km/h en \(2,1\) segundos y una velocidad máxima superior a los \(320\) km/h.</p>
+                <p>Entre sus novedades de 2025 se incluyen frenos carbonocerámicos opcionales</p>
+                <p>, mejoras aerodinámicas, una pantalla trasera más grande, nuevos asientos deportivos modulares y suspensión optimizada para una mayor comodidad</p>
+                <img src="model.jpeg" alt="model">
+            </article>
+            <article>
+                <h4>Avances en autos autónomos</h4>
+                <p>Las tecnologías de conducción autónoma avanzan rápidamente para mejorar la seguridad y comodidad.</p>
+                <p> incluyen la mejora de la tecnología de IA y aprendizaje profundo, que permite una mejor interpretación del entorno mediante sensores como LiDAR, cámaras y radares</p>
+                <p>. Estos sistemas son cada vez más precisos en la detección de objetos, la anticipación de movimientos y la toma de decisiones en tiempo real.</p>
+                <p>Como resultado, se están logrando avances significativos en la seguridad, la eficiencia y la accesibilidad de la movilidad, aunque aún existen retos regulatorios y de infraestructura. </p>
+                <img src="avances.jpeg" alt="nuevo">
+            </article>
+        </section>
+    </main>
+
+    <footer>
+        <script>
+            // Script para mostrar u ocultar la sección de novedades
+            const btn = document.getElementById('toggleNovedadesBtn');
+            const novedades = document.getElementById('novedadesContent');
+    
+            btn.addEventListener('click', () => {
+                if (novedades.style.display === 'none') {
+                    novedades.style.display = 'block';
+                    btn.textContent = 'Ocultar novedades';
+                } else {
+                    novedades.style.display = 'none';
+                    btn.textContent = 'Mostrar novedades';
+                }
+            });
+        </script>
+    
+        <p>© 2024 Mundo de Autos. Todos los derechos reservados.</p>
+    </footer>
+</body>
+</html>
